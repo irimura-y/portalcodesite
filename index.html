@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Code Serch Site</title>
+  <title>Postal Code Serch Site</title>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -16,14 +16,15 @@
       <legend>郵便番号から住所を検索する</legend>
       <div>
         <label>郵便番号を入力してください<br>
-          <input type="text" id="portalcode-input" inputmode="numeric" maxlength="8" placeholder="例：「107-0062」「1070062」">
+          <input type="text" id="postalcode-input" inputmode="numeric" maxlength="8" placeholder="例：「107-0062」「1070062」">
         </label>
         <button id="search-btn">検索</button>
       </div>
       <i class="fa-solid fa-circle-down"></i>
       <label>住所
-      <div id="addressResult"></div>
+        <div id="addressResult"></div>
       </label>
+      <div id="mapResult"></div>
     </fieldset>
   </form>
 </body>

@@ -1,83 +1,142 @@
 'use strict';
 
-const portalcodeInput = document.getElementById("portalcode-input");
+{
+const postalcodeInput = document.getElementById("postalcode-input");
 const searchBtn = document.getElementById("search-btn");
 const addressResult = document.getElementById("addressResult");
+const mapResult = document.getElementById("mapResult");
 
-// 検索ボタンをクリックしたとき
+// 地図表示をクリアする関数
+function clearMap() {
+  mapResult.innerHTML = "";
+}
+
+// 住所パーツ（漢字＋カナ）から <ruby> 要素を作る関数
+function createRubyPart(kanji, kana) {
+  const ruby = document.createElement("ruby");
+  ruby.textContent = kanji || "";
+
+  if (kana) {
+    const rt = document.createElement("rt");
+    rt.textContent = kana;
+    ruby.appendChild(rt);
+  }
+
+  return ruby;
+}
+
+// 郵便番号とふりがな付き住所を描画する関数
+function renderAddress(formattedPostalCode, result) {
+  addressResult.innerHTML = "";
+
+// 郵便番号の表示
+const postalEl = document.createElement("div");
+postalEl.className = "result-postal";
+
+const iconEl = document.createElement("img");
+iconEl.src = "postalsearch_icon_post_red.png";
+iconEl.alt = "郵便番号";
+iconEl.className = "result-postal-icon";
+
+const postalTextEl = document.createElement("span");
+postalTextEl.textContent = `${formattedPostalCode}`;
+
+postalEl.appendChild(iconEl);
+postalEl.appendChild(postalTextEl);
+
+  // ふりがな付き住所（<ruby>）の表示
+  const addressEl = document.createElement("div");
+  addressEl.className = "result-address";
+  addressEl.appendChild(createRubyPart(result.address1, result.kana1));
+  addressEl.appendChild(createRubyPart(result.address2, result.kana2));
+  addressEl.appendChild(createRubyPart(result.address3, result.kana3));
+
+  // ふりがな一覧（補助テキスト）
+  const kanaText = `${result.kana1 || ""}${result.kana2 || ""}${result.kana3 || ""}`;
+  const kanaPlainEl = document.createElement("div");
+  kanaPlainEl.className = "result-kana-plain";
+  kanaPlainEl.textContent = `（${kanaText}）`;
+
+  addressResult.appendChild(postalEl);
+  addressResult.appendChild(addressEl);
+  addressResult.appendChild(kanaPlainEl);
+}
+
+// Googleマップ（埋め込み）を表示する関数
+function renderMap(fullAddress) {
+  clearMap();
+
+  const iframe = document.createElement("iframe");
+  const encodedAddress = encodeURIComponent(fullAddress);
+  iframe.src = `https://www.google.com/maps?q=${encodedAddress}&output=embed`;
+  iframe.loading = "lazy";
+  iframe.referrerPolicy = "no-referrer-when-downgrade";
+  iframe.allowFullscreen = true;
+
+  mapResult.appendChild(iframe);
+}
+
+// 1. 入力中に半角数字とハイフン以外を自動で消す
+postalcodeInput.addEventListener("input", () => {
+  const currentValue = postalcodeInput.value;
+  const sanitizedValue = currentValue.replace(/[^0-9-]/g, "");
+
+  if (currentValue !== sanitizedValue) {
+    postalcodeInput.value = sanitizedValue;
+  }
+});
+
+// 2. 検索ボタンをクリックしたときの処理
 searchBtn.addEventListener("click", async (event) => {
-
-  // formの送信を防ぐ
   event.preventDefault();
 
-  // 入力された郵便番号の前後の空白を取り除く
-  let postalCode = portalcodeInput.value.trim();
+  const postalCode = postalcodeInput.value.trim();
 
-  // 空欄チェック
   if (postalCode === "") {
+    clearMap();
     addressResult.textContent = "郵便番号を入力してください。";
     return;
   }
 
-  // 半角数字とハイフン以外が含まれていないか確認
-  if (!/^[0-9-]+$/.test(postalCode)) {
-    addressResult.textContent = "半角数字で入力してください。";
+  // 念のため検索時にも7桁の郵便番号形式かチェックする（例：「-」だけや桁不足を弾く）
+  if (!/^\d{3}-?\d{4}$/.test(postalCode)) {
+    clearMap();
+    addressResult.textContent = "郵便番号は7桁の半角数字（例：100-0001 または 1000001）で入力してください。";
     return;
   }
 
-  // ハイフンを取り除く
-  postalCode = postalCode.replace(/-/g, "");
-
-  // 7桁チェック
-  if (!/^[0-9]{7}$/.test(postalCode)) {
-    addressResult.textContent = "郵便番号は7桁で入力してください。";
-    return;
-  }
-
-  // ハイフンを付ける
-  const formattedPostalCode =
-    postalCode.slice(0, 3) + "-" + postalCode.slice(3);
-
-  // 入力欄にもハイフン付きで反映
-  portalcodeInput.value = formattedPostalCode;
+  const digitsOnly = postalCode.replace("-", "");
+  const formattedPostalCode = digitsOnly.slice(0, 3) + "-" + digitsOnly.slice(3);
+  postalcodeInput.value = formattedPostalCode;
 
   try {
+    clearMap();
+    addressResult.textContent = "検索中...";
 
-    // APIにアクセス
     const response = await fetch(
-      `https://zipcloud.ibsnet.co.jp/api/search?zipcode=${postalCode}`
+      `https://zipcloud.ibsnet.co.jp/api/search?zipcode=${digitsOnly}`
     );
 
-    // 通信エラーの確認
     if (!response.ok) {
       throw new Error("通信に失敗しました");
     }
 
-    // JSONに変換
     const data = await response.json();
 
-    // 住所が見つからなかった場合
-    if (data.results === null) {
+    if (data.results === null || data.results.length === 0) {
       addressResult.textContent = "該当する住所が見つかりませんでした。";
       return;
     }
 
-    // 住所を取得
     const result = data.results[0];
+    const fullAddress = `${result.address1}${result.address2}${result.address3}`;
 
-    const address =
-      result.address1 +
-      result.address2 +
-      result.address3;
-
-    // 住所を表示
-    addressResult.textContent = address;
-
+    renderAddress(formattedPostalCode, result);
+    renderMap(fullAddress);
   } catch (error) {
-
     console.error("エラーが発生しました:", error);
+    clearMap();
     addressResult.textContent = "住所の取得に失敗しました。";
-
   }
-
 });
+}

@@ -20,7 +20,7 @@ legend {
   border-bottom: 2px solid black;
 }
 
-#portalcode-input,
+#postalcode-input,
 #search-btn,
 #addressResult {
   font-size: 16px;
@@ -29,21 +29,25 @@ legend {
   box-sizing: border-box;
   vertical-align: bottom;
   border: 1px solid #ccc;
-  height: 46px;
   border-radius: 3px;
 }
 
-#portalcode-input {
+#postalcode-input,
+#search-btn {
+  height: 46px;
+}
+
+#postalcode-input {
   width: 300px;
 }
 
 #search-btn {
-  background-color: #ccc;
+  background-color: #f9fafb;
   cursor: pointer;
 }
 
 #search-btn:hover {
-  background-color: #a3a2a2;
+  background-color: #e5e7eb;
 }
 
 #search-btn:active {
@@ -57,5 +61,64 @@ i {
 
 #addressResult {
   width: 370px;
-  height: 80px;
+  min-height: 80px;
+  line-height: 1.8;
+  background-color: #f9fafb;
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.result-postal {
+  color: #c00;
+  font-size: 29px;
+  font-weight: 700;
+  display: inline-block;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-postal-icon {
+  width: 27px;
+  height: 27px;
+  aspect-ratio: auto 27 / 27;
+  object-fit: contain;
+}
+
+.result-address {
+  display: block;
+  width: 290px;
+  padding-bottom: 3px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 23px;
+  word-break: break-all;
+  color: #006400;
+}
+
+.result-kana-plain {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #d1d5db;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+ruby rt {
+  font-size: 11px;
+  color: #4b5563;
+  letter-spacing: 0.03em;
+}
+
+#mapResult {
+  width: 370px;
+}
+
+#mapResult iframe {
+  width: 100%;
+  height: 260px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  box-sizing: border-box;
 }
