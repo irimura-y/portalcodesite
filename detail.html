@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>住所詳細・地図</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="detail.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+  <main class="detail-container">
+    <fieldset>
+      <legend>住所の詳細情報</legend>
+
+      <div>
+        <a href="index.html" class="back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>検索結果一覧に戻る</span>
+        </a>
+      </div>
+
+      <div id="detailCard" class="detail-card" aria-live="polite"></div>
+
+      <div id="mapResult" class="detail-map"></div>
+    </fieldset>
+  </main>
+</body>
+
+</html>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Postal Code Serch Site</title>
+  <title>Postal Code Search Site</title>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -15,16 +15,24 @@
     <fieldset>
       <legend>郵便番号から住所を検索する</legend>
       <div>
-        <label>郵便番号を入力してください<br>
-          <input type="text" id="postalcode-input" inputmode="numeric" maxlength="8" placeholder="例：「107-0062」「1070062」">
-        </label>
-        <button id="search-btn">検索</button>
+        <label for="postalcode-input">郵便番号を入力してください</label><br>
+        <div class="search-row">
+          <input type="text" id="postalcode-input" inputmode="numeric" maxlength="8"
+            placeholder="例：「107-0062」「1070062」">
+          <button type="submit" id="search-btn">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span>検索</span>
+          </button>
+        </div>
       </div>
-      <i class="fa-solid fa-circle-down"></i>
-      <label>住所
-        <div id="addressResult"></div>
-      </label>
-      <div id="mapResult"></div>
+      <i class="fa-solid fa-circle-down section-arrow" aria-hidden="true"></i>
+      <div>
+        <div class="result-header">
+          <label for="addressResult">住所</label>
+          <span id="resultCountBadge" class="result-found-count" aria-live="polite"></span>
+        </div>
+        <div id="addressResult" aria-live="polite"></div>
+      </div>
     </fieldset>
   </form>
 </body>

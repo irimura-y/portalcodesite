@@ -2,123 +2,607 @@
 
 body {
   margin: 0;
+  padding: 28px 16px 48px;
+  min-height: 100vh;
+  box-sizing: border-box;
   display: flex;
-  align-items: stretch;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  color: #0f172a;
+}
+
+form,
+.detail-container {
+  width: 100%;
+  max-width: 720px;
 }
 
 fieldset {
-  margin: 20px 0 0 20px;
-  padding: 10px 16px 16px;
-  border-radius: 3px;
+  width: 100%;
+  margin: 0;
+  padding: 24px 28px 32px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  align-items: stretch;
+  gap: 22px;
 }
 
 legend {
-  border-bottom: 2px solid black;
+  align-self: center;
+  text-align: center;
+  padding: 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.06em;
+}
+
+label {
+  font-size: 20px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-found-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1e40af;
+  background: linear-gradient(180deg, #f8faff 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(29, 78, 216, 0.08);
+  white-space: nowrap;
+}
+
+.result-found-count:empty {
+  display: none;
 }
 
 #postalcode-input,
 #search-btn,
 #addressResult {
-  font-size: 16px;
-  margin-top: 8px;
-  padding: 10px 16px;
+  font-size: 18px;
   box-sizing: border-box;
-  vertical-align: bottom;
-  border: 1px solid #ccc;
-  border-radius: 3px;
+  border-radius: 8px;
 }
 
-#postalcode-input,
-#search-btn {
-  height: 46px;
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 #postalcode-input {
-  width: 300px;
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  margin-top: 0;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #94a3b8;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-size: 20px;
+}
+
+#postalcode-input::placeholder {
+  color: #94a3b8;
+}
+
+#postalcode-input:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
 }
 
 #search-btn {
-  background-color: #f9fafb;
+  flex-shrink: 0;
+  width: 112px;
+  height: 52px;
+  margin-top: 0;
+  margin-left: 0;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  box-shadow:
+    0 4px 10px rgba(29, 78, 216, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
 }
 
 #search-btn:hover {
-  background-color: #e5e7eb;
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow:
+    0 6px 14px rgba(29, 78, 216, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
 }
 
 #search-btn:active {
-  background-color: #949393;
+  background: #1e3a8a;
+  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+  transform: translateY(1px);
 }
 
-i {
-  font-size: 2rem;
-  color: #ccc;
+.section-arrow {
+  align-self: center;
+  font-size: 2.1rem;
+  color: #94a3b8;
 }
 
 #addressResult {
-  width: 370px;
-  min-height: 80px;
-  line-height: 1.8;
-  background-color: #f9fafb;
+  width: 100%;
+  min-height: 120px;
+  margin-top: 10px;
+  padding: 18px 20px;
+  line-height: 1.9;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.result-count {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.pagination-nav {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.06);
+  text-align: center;
+}
+
+.pagination-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.pagination-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.page-btn {
+  padding: 7px 14px;
+  font-size: 14px;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
-  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.page-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-btn.is-active {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-color: #1d4ed8;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+}
+
+/* 郵便番号と住所を1つにまとめるクリック可能なリンクカード */
+a.result-item,
+a.result-item:link,
+a.result-item:visited,
+a.result-item:hover,
+a.result-item:active {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+
+a.result-item:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-color: #1d4ed8;
+  box-shadow:
+    0 8px 20px rgba(29, 78, 216, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  transform: translateY(-2px);
+}
+
+a.result-item:active {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transform: translateY(0);
+}
+
+a.result-item:focus-visible {
+  outline: 2.5px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.result-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.result-item-arrow {
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+a.result-item:hover .result-item-arrow {
+  color: #1d4ed8;
+  transform: translateX(3px);
+}
+
+.result-item + .result-item {
+  margin-top: 14px;
 }
 
 .result-postal {
-  color: #c00;
-  font-size: 29px;
+  color: #b91c1c;
+  font-size: 32px;
   font-weight: 700;
-  display: inline-block;
-  vertical-align: middle;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .result-postal-icon {
-  width: 27px;
-  height: 27px;
-  aspect-ratio: auto 27 / 27;
+  width: 32px;
+  height: 32px;
+  aspect-ratio: auto 32 / 32;
   object-fit: contain;
 }
 
 .result-address {
   display: block;
-  width: 290px;
-  padding-bottom: 3px;
-  font-size: 20px;
+  width: 100%;
+  margin-top: 6px;
+  padding-bottom: 4px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 23px;
-  word-break: break-all;
-  color: #006400;
+  line-height: 2.1;
+  word-break: break-word;
+  color: #14532d;
 }
 
-.result-kana-plain {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed #d1d5db;
-  font-size: 12px;
-  color: #6b7280;
+/* 都道府県・市区町村・町域名の間の余白 */
+.address-part {
+  margin-right: 0.45em;
+}
+
+.address-part:last-child {
+  margin-right: 0;
 }
 
 ruby rt {
-  font-size: 11px;
-  color: #4b5563;
-  letter-spacing: 0.03em;
+  font-size: 13px;
+  color: #475569;
+  letter-spacing: 0.04em;
 }
 
-#mapResult {
-  width: 370px;
+/* 詳細ページ（detail.html）用スタイル */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #02060f;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(29, 78, 216, 0.08);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
-#mapResult iframe {
+.back-link:hover {
+  background-color: #dbeafe;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.back-link:active {
+  transform: translateY(1px);
+}
+
+.detail-card {
   width: 100%;
-  height: 260px;
-  border: 1px solid #ccc;
-  border-radius: 3px;
   box-sizing: border-box;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.06),
+    0 1px 3px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 郵便番号・住所とそれぞれのコピーボタンを横並びにする行 */
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail-row + .detail-row {
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.detail-row--address .result-address {
+  flex: 1 1 320px;
+  width: auto;
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
+.copy-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.copy-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.copy-btn i {
+  color: #475569;
+  font-size: 13px;
+  transition: color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.14);
+  transform: translateY(-1px);
+}
+
+.copy-btn:hover i {
+  color: #1d4ed8;
+}
+
+.copy-btn:active {
+  background: #dbeafe;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transform: translateY(1px);
+}
+
+.copy-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803d;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.copy-status i {
+  font-size: 13px;
+  color: inherit;
+}
+
+.copy-status.is-visible {
+  opacity: 1;
+}
+
+.copy-status.is-error {
+  color: #b91c1c;
+}
+
+.detail-map {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.detail-map iframe {
+  width: 100%;
+  height: 520px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+}
+
+/* スマホなどの狭い画面向けレスポンシブ対応 */
+@media (max-width: 600px) {
+  body {
+    padding: 16px 10px 36px;
+  }
+
+  fieldset {
+    padding: 18px 14px 24px;
+    gap: 16px;
+    border-radius: 12px;
+  }
+
+  legend {
+    font-size: 17px;
+  }
+
+  label,
+  .result-found-count {
+    font-size: 14px;
+  }
+
+  #postalcode-input,
+  #search-btn,
+  #addressResult {
+    font-size: 16px;
+  }
+
+  .search-row {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  #postalcode-input {
+    height: 46px;
+    padding: 8px 12px;
+  }
+
+  #search-btn {
+    width: 92px;
+    height: 46px;
+    padding: 0 10px;
+  }
+
+  #addressResult {
+    padding: 14px 12px;
+    line-height: 1.8;
+  }
+
+  a.result-item,
+  a.result-item:link,
+  a.result-item:visited,
+  a.result-item:hover,
+  a.result-item:active {
+    padding: 12px 14px;
+  }
+
+  .result-postal {
+    font-size: 24px;
+    gap: 6px;
+  }
+
+  .result-postal-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .result-address {
+    font-size: 19px;
+    line-height: 2.0;
+  }
+
+  .address-part {
+    margin-right: 0.35em;
+  }
+
+  ruby rt {
+    font-size: 11px;
+  }
+
+  .page-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .detail-card {
+    padding: 14px 14px;
+  }
+
+  .detail-row + .detail-row {
+    padding-top: 14px;
+  }
+
+  .detail-map iframe {
+    height: 360px;
+  }
 }
