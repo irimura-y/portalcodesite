@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>郵便番号の検索結果</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="postal-results.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+  <div class="detail-container">
+    <div style="margin-bottom: 14px;">
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>検索画面に戻る</span>
+      </a>
+    </div>
+
+    <section class="reverse-search-section" aria-label="郵便番号の検索結果">
+      <fieldset>
+        <legend>郵便番号の検索結果</legend>
+        <div class="result-header">
+          <span id="postalSearchCondition" class="sub-label"></span>
+          <span id="postalResultCountBadge" class="result-found-count" aria-live="polite"></span>
+        </div>
+        <div id="postalResult" aria-live="polite"></div>
+      </fieldset>
+    </section>
+  </div>
+</body>
+
+</html>
