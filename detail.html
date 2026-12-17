@@ -1,32 +1,82 @@
 <!DOCTYPE html>
+<!-- 日本語ページであることを指定する -->
 <html lang="ja">
 
 <head>
+  <!-- 文字化けを防ぐため文字コードをUTF-8にする -->
   <meta charset="UTF-8">
+  <!-- スマホやPCなど画面幅に合わせて表示を調整する -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>住所詳細・地図</title>
+  <!-- ブラウザのタブに表示されるタイトル -->
+  <title>住所詳細・地図 | 郵便番号・住所検索サイト</title>
+  <!-- 見た目を整えるCSSファイルを読み込む -->
   <link rel="stylesheet" href="style.css">
-  <script src="detail.js" defer></script>
+  <!-- アイコン表示用のCSSを読み込む -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 共通の便利関数を読み込む（HTML読み込み後に実行されるようdeferを指定） -->
+  <script src="common.js" defer></script>
+  <!-- この詳細ページ用のJavaScriptを読み込む -->
+  <script src="detail.js" defer></script>
 </head>
 
 <body>
-  <main class="detail-container">
-    <fieldset>
-      <legend>住所の詳細情報</legend>
-
-      <div>
-        <a href="index.html" class="back-link">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          <span>検索結果一覧に戻る</span>
+  <!-- ページ上部のヘッダー -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <!-- サイト名（クリックするとトップページへ戻る） -->
+      <a href="index.html" class="site-brand">
+        <span class="site-brand-icon" aria-hidden="true">〒</span>
+        <span class="site-brand-text">郵便番号・住所検索</span>
+      </a>
+      <!-- ページ切り替え用のナビゲーション -->
+      <nav class="site-nav" aria-label="検索モード切り替え">
+        <a href="index.html" class="site-nav-link">
+          <span class="site-nav-postal-mark" aria-hidden="true">〒</span>
+          <span>郵便番号 → 住所</span>
         </a>
-      </div>
+        <a href="address-search.html" class="site-nav-link">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>住所 → 郵便番号</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
-      <div id="detailCard" class="detail-card" aria-live="polite"></div>
+  <!-- ページのメイン内容 -->
+  <main class="site-main">
+    <div class="detail-container">
+      <!-- ページの大見出し -->
+      <h1 class="section-heading">
+        <i class="fa-solid fa-circle-info section-heading-icon" aria-hidden="true"></i>
+        <span>住所の詳細情報</span>
+      </h1>
 
-      <div id="mapResult" class="detail-map"></div>
-    </fieldset>
+      <!-- 詳細情報と地図をまとめる枠 -->
+      <fieldset>
+        <div>
+          <!-- 検索結果ページへ戻るリンク（JavaScriptからidでリンク先や文言を調整する） -->
+          <a href="index.html" class="back-link" id="detailBackLink">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>検索結果に戻る</span>
+          </a>
+        </div>
+
+        <!-- 郵便番号・住所・英語表記などの詳細をJavaScriptから表示するエリア -->
+        <div id="detailCard" class="detail-card" aria-live="polite"></div>
+
+        <!-- 地図（iframe）をJavaScriptから表示するエリア -->
+        <div id="mapResult" class="detail-map"></div>
+      </fieldset>
+    </div>
   </main>
+
+  <!-- ページ下部のフッター -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-note">データ出典：zipcloud / HeartRails Geo API</p>
+      <p class="site-footer-copy">&copy; 2026 Postal Code Search Site</p>
+    </div>
+  </footer>
 </body>
 
 </html>

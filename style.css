@@ -1,115 +1,197 @@
 @charset "UTF-8";
 
+/* ページ全体の基本設定 */
 body {
   margin: 0;
-  padding: 36px 32px 56px;
+  padding: 0;
   min-height: 100vh;
   box-sizing: border-box;
+  /* フッターを一番下に固定しやすいよう縦並びのフレックスボックスにする */
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;
   background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
   color: #0f172a;
 }
 
+/* ヘッダー・メイン・フッターのレイアウト */
+.site-header {
+  /* スクロールしても画面上部に張り付くようにする */
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.site-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.site-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+}
+
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+}
+
+/* 現在のページ（JavaScriptでis-activeがついたリンク）の見た目 */
+.site-nav-link.is-active {
+  background-color: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.site-nav-postal-mark {
+  font-weight: 800;
+}
+
+.site-main {
+  /* 余った高さを埋めてフッターを下へ押しやる */
+  flex: 1 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px 24px 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.site-footer {
+  width: 100%;
+  background-color: #f8fafc;
+  border-top: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.site-footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  text-align: center;
+}
+
+.site-footer-note {
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+
+.site-footer-copy {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* 見出し・コンテナ */
+.section-heading {
+  margin: 0 0 10px;
+  padding-left: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-heading-icon {
+  color: #1d4ed8;
+}
+
+.section-heading-post-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.section-heading-postal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 800;
+}
+
 .page-wrapper {
   width: 100%;
-  max-width: 1220px;
-  display: grid;
-  grid-template-columns: minmax(340px, 1fr) minmax(0, 1.38fr);
-  gap: 24px;
-  align-items: stretch;
-}
-
-form {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.reverse-search-section {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
+  max-width: 780px;
 }
 
 .detail-container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1180px;
+}
+
+.back-link-wrap {
+  margin-bottom: 14px;
 }
 
 fieldset {
   width: 100%;
-  flex: 1 1 auto;
   margin: 0;
   padding: 20px 24px 24px;
   box-sizing: border-box;
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 14px;
-  box-shadow:
-    0 10px 24px rgba(15, 23, 42, 0.06),
-    0 2px 6px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 14px;
 }
 
-legend {
-  align-self: center;
-  text-align: center;
-  padding: 0 12px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: 0.05em;
-}
-
-.result-page-notice {
-  margin: 0;
-  padding: 11px 16px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #fff5f5 0%, #ffe4e6 100%);
-  border: 1.5px solid #fda4af;
-  border-left: 6px solid #e11d48;
-  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.08);
-  color: #881337;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.5;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.result-page-notice-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background-color: #be123c;
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-}
-
-.result-page-notice i {
-  flex-shrink: 0;
-  color: #be123c;
-  font-size: 15px;
-}
-
 label {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #334155;
 }
@@ -117,40 +199,25 @@ label {
 .result-header {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 8px;
 }
 
 .result-found-count {
-  display: inline-flex;
-  align-items: center;
   padding: 2px 10px;
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.4;
   color: #1e40af;
-  background: linear-gradient(180deg, #f8faff 0%, #eff6ff 100%);
+  background-color: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.08);
-  white-space: nowrap;
 }
 
+/* バッジの中身が空のときは非表示にする */
 .result-found-count:empty {
   display: none;
 }
 
-#postalcode-input,
-#address-keyword-input,
-#search-btn,
-.action-btn,
-#addressResult,
-#postalResult {
-  font-size: 15px;
-  box-sizing: border-box;
-  border-radius: 8px;
-}
-
+/* 入力欄・ボタン */
 .search-row {
   display: flex;
   align-items: center;
@@ -166,13 +233,14 @@ label {
   align-items: center;
 }
 
-.input-clear-wrap #postalcode-input,
-.input-clear-wrap #address-keyword-input {
+.input-clear-wrap input {
   width: 100%;
+  /* クリアボタンと文字が重ならないよう右側に余白を作る */
   padding-right: 36px;
 }
 
 .clear-input-btn {
+  /* 入力欄の右端の内側に重ねて配置する */
   position: absolute;
   right: 8px;
   width: 26px;
@@ -182,51 +250,29 @@ label {
   border-radius: 50%;
   background-color: #e2e8f0;
   color: #475569;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.clear-input-btn:hover {
-  background-color: #cbd5e1;
-  color: #0f172a;
 }
 
 #postalcode-input,
 #address-keyword-input {
   flex: 1;
-  min-width: 0;
   height: 44px;
-  margin-top: 0;
   padding: 8px 14px;
-  background-color: #ffffff;
-  color: #0f172a;
+  font-size: 16px;
   border: 1.5px solid #94a3b8;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  font-size: 15px;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
-#postalcode-input {
-  font-size: 17px;
-  letter-spacing: 0.04em;
-}
-
-#postalcode-input::placeholder,
-#address-keyword-input::placeholder {
-  color: #94a3b8;
-}
-
+/* 入力欄にフォーカス（クリック・選択）したときの枠線強調 */
 #postalcode-input:focus,
 #address-keyword-input:focus,
 .area-select:focus,
-.result-sort-select:focus {
+.result-filter-input:focus,
+.extra-field-input:focus {
   outline: none;
   border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 #search-btn,
@@ -234,44 +280,21 @@ label {
   flex-shrink: 0;
   min-width: 96px;
   height: 44px;
-  margin-top: 0;
-  margin-left: 0;
   padding: 0 14px;
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  background-color: #1d4ed8;
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;
   border: none;
-  box-shadow:
-    0 3px 8px rgba(29, 78, 216, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition:
-    background 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.1s ease;
 }
 
-#search-btn:hover:not(:disabled),
-.action-btn:hover:not(:disabled) {
-  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow:
-    0 5px 12px rgba(29, 78, 216, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
-}
-
-#search-btn:active:not(:disabled),
-.action-btn:active:not(:disabled) {
-  background: #1e3a8a;
-  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
-  transform: translateY(1px);
-}
-
+/* 無効状態（disabled）のボタンは薄くして押せない見た目ににする */
 .action-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -279,25 +302,22 @@ label {
 
 .section-arrow {
   align-self: center;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: #94a3b8;
-  margin: -2px 0;
 }
 
+/* 検索結果エリア */
 #addressResult,
 #postalResult {
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 110px;
-  max-height: 460px;
-  overflow-y: auto;
   margin-top: 8px;
   padding: 14px 16px;
-  line-height: 1.75;
-  color: #475569;
+  min-height: 110px;
+  max-height: 480px;
+  overflow-y: auto;
   background-color: #f8fafc;
   border: 1px solid #cbd5e1;
-  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: 8px;
+  line-height: 1.7;
 }
 
 .detail-container #postalResult {
@@ -305,6 +325,127 @@ label {
   overflow-y: visible;
 }
 
+.result-count {
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.result-filter-box {
+  margin-bottom: 10px;
+}
+
+.result-filter-input {
+  width: 100%;
+  height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+.pagination-nav {
+  margin: 12px 0;
+  padding: 10px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.pagination-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.pagination-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.page-btn {
+  padding: 5px 10px;
+  font-size: 13px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 今開いているページボタンを青色で強調する */
+.page-btn.is-active {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+  font-weight: 700;
+}
+
+/* 検索結果の1件分カード */
+a.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  text-decoration: none;
+  margin-top: 8px;
+}
+
+a.result-item:hover {
+  border-color: #1d4ed8;
+}
+
+.result-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-postal {
+  color: #b91c1c;
+  font-size: 21px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-postal-icon {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.result-address {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.9;
+  color: #14532d;
+}
+
+.address-part {
+  margin-right: 0.35em;
+}
+
+/* ルビ（よみがな）の文字サイズと色 */
+ruby rt {
+  font-size: 11px;
+  color: #475569;
+}
+
+.result-item-arrow {
+  color: #94a3b8;
+}
+
+/* 住所検索ページ（地図・市区町村ボタン・プルダウン） */
 .sub-box {
   padding: 14px 16px;
   border-radius: 10px;
@@ -328,11 +469,11 @@ label {
   color: #475569;
 }
 
+/* 地図エリアとプルダウンエリアを2列に並べる */
 .area-selector-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 12px;
-  align-items: stretch;
 }
 
 .area-panel {
@@ -340,7 +481,6 @@ label {
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   padding: 12px;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
 }
@@ -349,13 +489,11 @@ label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 8px;
 }
 
 .area-badge {
-  display: inline-block;
   padding: 2px 9px;
   font-size: 12px;
   font-weight: 700;
@@ -386,40 +524,26 @@ label {
   border: 1px solid #93c5fd;
   border-radius: 6px;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.map-back-btn:hover {
-  background-color: #dbeafe;
-  border-color: #2563eb;
-}
-
-.map-back-btn[hidden] {
-  display: none;
-}
-
+/* 地図・市区町村ボタン一覧を入れる枠（高さ制限＋スクロール） */
 .japan-map-container {
-  width: 100%;
-  flex: 1 1 auto;
+  flex: 1;
+  max-height: 290px;
+  overflow-y: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 6px;
-  box-sizing: border-box;
 }
 
 .japan-map-svg {
   width: 100%;
   max-height: 290px;
   min-height: 210px;
-  height: auto;
-  display: block;
 }
 
 .map-pref-group {
@@ -429,20 +553,16 @@ label {
 .map-pref-rect {
   stroke: #475569;
   stroke-width: 1.5;
-  transition: fill 0.15s ease, stroke 0.15s ease, filter 0.12s ease;
 }
 
-.map-pref-group:hover .map-pref-rect,
-.map-pref-group:focus-visible .map-pref-rect {
+.map-pref-group:hover .map-pref-rect {
   stroke: #1d4ed8;
   stroke-width: 2.5;
-  filter: brightness(0.95);
 }
 
 .map-pref-group.is-selected .map-pref-rect {
   fill: #2563eb;
   stroke: #1e3a8a;
-  stroke-width: 2.5;
 }
 
 .map-pref-label {
@@ -450,11 +570,42 @@ label {
   font-weight: 700;
   fill: #0f172a;
   pointer-events: none;
-  user-select: none;
 }
 
 .map-pref-group.is-selected .map-pref-label {
   fill: #ffffff;
+}
+
+/* 市区町村ボタンの2列グリッド */
+.city-tile-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.city-tile-btn {
+  padding: 7px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background-color: var(--tile-bg, #e0f2fe);
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.city-tile-btn:hover {
+  border-color: #1d4ed8;
+}
+
+.city-tile-btn.is-selected {
+  color: #ffffff;
+  background-color: #2563eb;
+  border-color: #1e3a8a;
 }
 
 .select-group {
@@ -465,7 +616,6 @@ label {
   display: block;
   font-size: 12.5px;
   font-weight: 700;
-  color: #334155;
   margin-bottom: 4px;
 }
 
@@ -474,17 +624,9 @@ label {
   height: 36px;
   padding: 4px 10px;
   font-size: 13.5px;
-  color: #0f172a;
-  background-color: #ffffff;
   border: 1.5px solid #94a3b8;
   border-radius: 7px;
   box-sizing: border-box;
-}
-
-.area-select:disabled {
-  background-color: #f1f5f9;
-  color: #94a3b8;
-  cursor: not-allowed;
 }
 
 .area-search-btn {
@@ -494,421 +636,54 @@ label {
   margin-top: auto;
 }
 
-.result-count {
-  font-size: 13px;
-  color: #475569;
-  margin-bottom: 10px;
-}
-
-.result-filter-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.result-filter-input {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  padding: 6px 12px;
-  font-size: 13.5px;
-  color: #0f172a;
-  background-color: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 7px;
-  box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.result-filter-input:focus {
-  outline: none;
-  border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-}
-
-.result-sort-select {
-  flex-shrink: 0;
-  height: 36px;
-  padding: 4px 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #334155;
-  background-color: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 7px;
-  box-sizing: border-box;
-  cursor: pointer;
-}
-
-.result-filter-clear-btn {
-  flex-shrink: 0;
-  height: 36px;
-  padding: 0 10px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #475569;
-  background-color: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.result-filter-clear-btn:hover {
-  background-color: #e2e8f0;
-  color: #0f172a;
-}
-
-.area-filter-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.area-chip {
-  padding: 3px 9px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #334155;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.area-chip:hover {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-}
-
-.area-chip.is-active {
-  color: #ffffff;
-  background-color: #1d4ed8;
-  border-color: #1d4ed8;
-}
-
-.kana-row-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 10px;
-}
-
-.kana-row-btn {
-  min-width: 28px;
-  height: 26px;
-  padding: 0 7px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #334155;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.kana-row-btn:hover {
-  background-color: #eff6ff;
-  border-color: #93c5fd;
-}
-
-.kana-row-btn.is-active {
-  color: #ffffff;
-  background-color: #2563eb;
-  border-color: #2563eb;
-}
-
-.pagination-nav {
-  margin: 10px 0 12px;
-  padding: 10px 12px;
-  background-color: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(29, 78, 216, 0.06);
-  text-align: center;
-}
-
-.pagination-title {
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #1e3a8a;
-  margin-bottom: 6px;
-}
-
-.pagination-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-}
-
-.pagination-ellipsis {
-  padding: 0 4px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #64748b;
-  user-select: none;
-}
-
-.page-btn {
-  padding: 5px 10px;
-  font-size: 13px;
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-}
-
-.page-btn:hover:not(:disabled) {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  transform: translateY(-1px);
-}
-
-.page-btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.page-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.page-btn.is-active {
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-  color: #ffffff;
-  border-color: #1d4ed8;
-  font-weight: 700;
-  box-shadow: 0 2px 5px rgba(29, 78, 216, 0.25);
-}
-
-a.result-item,
-a.result-item:link,
-a.result-item:visited,
-a.result-item:hover,
-a.result-item:active {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
-  border: 1px solid #cbd5e1;
-  box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    0 1px 2px rgba(15, 23, 42, 0.03);
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.18s ease,
-    transform 0.15s ease;
-}
-
-a.result-item:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-color: #1d4ed8;
-  box-shadow:
-    0 6px 14px rgba(29, 78, 216, 0.11),
-    0 2px 4px rgba(15, 23, 42, 0.04);
-  transform: translateY(-1px);
-}
-
-a.result-item:active {
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
-  transform: translateY(0);
-}
-
-a.result-item:focus-visible {
-  outline: 2.5px solid #1d4ed8;
-  outline-offset: 2px;
-}
-
-.result-item-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.result-item-arrow {
-  flex-shrink: 0;
-  color: #94a3b8;
-  font-size: 0.95rem;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-a.result-item:hover .result-item-arrow {
-  color: #1d4ed8;
-  transform: translateX(3px);
-}
-
-.result-item+.result-item {
-  margin-top: 10px;
-}
-
-.result-postal {
-  color: #b91c1c;
-  font-size: 23px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  line-height: 1.3;
-}
-
-.result-postal-icon {
-  width: 23px;
-  height: 23px;
-  aspect-ratio: auto 23 / 23;
-  object-fit: contain;
-}
-
-.result-address {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  padding-bottom: 2px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.9;
-  word-break: break-word;
-  color: #14532d;
-}
-
-.address-part {
-  margin-right: 0.4em;
-}
-
-.address-part:last-child {
-  margin-right: 0;
-}
-
-ruby rt {
-  font-size: 11px;
-  color: #475569;
-  letter-spacing: 0.03em;
-}
-
-/* =========================================================
-   詳細ページ（detail.html）用スタイル
-   ========================================================= */
+/* 詳細ページ */
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   font-size: 14px;
   font-weight: 700;
-  color: #02060f;
+  color: #0f172a;
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   text-decoration: none;
-  box-shadow: 0 2px 5px rgba(29, 78, 216, 0.08);
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-}
-
-.back-link:hover {
-  background-color: #dbeafe;
-  border-color: #cbd5e1;
-  transform: translateY(-1px);
-}
-
-.back-link:active {
-  transform: translateY(1px);
-}
-
-.detail-card {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0;
-  border: none;
-  background: transparent;
-  box-shadow: none;
 }
 
 .detail-split-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  align-items: stretch;
+  gap: 18px;
 }
 
 .detail-card--jp,
 .detail-panel {
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 20px 22px;
+  padding: 18px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background-color: #ffffff;
   border: 1px solid #cbd5e1;
-  box-shadow:
-    0 4px 14px rgba(15, 23, 42, 0.06),
-    0 1px 3px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.detail-card--jp .result-postal {
-  font-size: 30px;
-}
-
-.detail-card--jp .result-postal-icon {
-  width: 30px;
-  height: 30px;
-}
-
-.detail-card--jp .result-address {
-  font-size: 22px;
-  line-height: 2.05;
-}
-
-.detail-card--jp ruby rt {
-  font-size: 12px;
+  gap: 12px;
 }
 
 .detail-panel--en {
-  background: linear-gradient(180deg, #f8faff 0%, #eff6ff 100%);
+  background-color: #f8faff;
   border-color: #93c5fd;
-  gap: 12px;
 }
 
 .detail-panel-header {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   align-self: flex-start;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  color: #14532d;
-  background-color: #dcfce7;
-  border: 1px solid #86efac;
-}
-
-.detail-panel-header--en {
   color: #1e3a8a;
   background-color: #dbeafe;
-  border-color: #93c5fd;
 }
 
 .detail-row {
@@ -916,35 +691,20 @@ ruby rt {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-.detail-row+.detail-row {
-  padding-top: 16px;
-  border-top: 1px solid #e2e8f0;
-}
-
-.detail-row--address {
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
   gap: 10px;
 }
 
-.detail-row--address .result-address {
-  flex: 0 0 auto;
-  width: 100%;
-  margin-top: 0;
-  padding-bottom: 0;
-}
-
-.copy-control--bottom-right {
-  align-self: flex-end;
+.detail-row--address {
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .detail-row--end {
   justify-content: flex-end;
+}
+
+.copy-control--bottom-right {
+  align-self: flex-end;
 }
 
 .address-extra-text {
@@ -952,372 +712,110 @@ ruby rt {
 }
 
 .extra-address-box {
-  width: 100%;
   background-color: #ffffff;
   border: 1px solid #93c5fd;
-  border-radius: 10px;
-  padding: 14px 16px;
-  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 12px;
 }
 
 .extra-address-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: #1e3a8a;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.extra-inputs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .extra-inputs-grid--top {
-  grid-template-columns: 160px minmax(0, 1fr);
-  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .extra-inputs-grid--bottom {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .extra-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .extra-field-label {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #475569;
 }
 
 .extra-field-input {
   width: 100%;
-  height: 40px;
-  padding: 8px 10px;
-  font-size: 15px;
-  color: #0f172a;
-  background-color: #f8fafc;
+  height: 36px;
+  padding: 6px 10px;
+  font-size: 14px;
   border: 1.5px solid #94a3b8;
-  border-radius: 8px;
+  border-radius: 7px;
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.extra-field-input:focus {
-  outline: none;
-  background-color: #ffffff;
-  border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-}
-
-.convert-arrow-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 2px 0;
-}
-
-.convert-arrow-icon {
-  font-size: 1.7rem;
-  color: #2563eb;
-}
-
-.convert-arrow-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #1e40af;
-  letter-spacing: 0.04em;
-}
-
-.english-address-box {
-  width: 100%;
-  min-width: 0;
 }
 
 .english-address-text {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.7;
-  color: #0f172a;
+  line-height: 1.65;
   background-color: #ffffff;
   border: 1px solid #93c5fd;
   border-radius: 8px;
-  padding: 12px 16px;
-  word-break: break-word;
-}
-
-.english-address-line+.english-address-line {
-  margin-top: 2px;
-}
-
-.english-address-note {
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #475569;
+  padding: 12px 14px;
 }
 
 .copy-control {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
 }
 
 .copy-btn {
-  padding: 8px 14px;
-  font-size: 14px;
+  padding: 6px 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background-color: #ffffff;
   border: 1px solid #94a3b8;
-  border-radius: 8px;
-  box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 7px;
   cursor: pointer;
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.1s ease;
-}
-
-.copy-btn i {
-  color: #475569;
-  font-size: 13px;
-  transition: color 0.15s ease;
-}
-
-.copy-btn:hover {
-  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-  border-color: #1d4ed8;
-  color: #1d4ed8;
-  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.14);
-  transform: translateY(-1px);
-}
-
-.copy-btn:hover i {
-  color: #1d4ed8;
-}
-
-.copy-btn:active {
-  background: #dbeafe;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-  transform: translateY(1px);
 }
 
 .copy-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #15803d;
-  opacity: 0;
-  white-space: nowrap;
-  transition: opacity 0.2s ease;
-}
-
-.copy-status i {
-  font-size: 13px;
-  color: inherit;
-}
-
-.copy-status.is-visible {
-  opacity: 1;
 }
 
 .copy-status.is-error {
   color: #b91c1c;
 }
 
-.detail-map {
-  width: 100%;
-  margin-top: 4px;
-}
-
 .detail-map iframe {
   width: 100%;
-  height: 460px;
+  height: 380px;
   border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-  box-sizing: border-box;
+  border-radius: 8px;
 }
 
-/* =========================================================
-   レスポンシブ対応
-   ========================================================= */
-@media (max-width: 1120px) {
-  body {
-    padding: 24px 20px 44px;
-  }
-
-  .page-wrapper {
-    max-width: 820px;
-    grid-template-columns: 1fr;
-  }
-
-  .japan-map-svg {
-    max-height: 290px;
-  }
+.detail-card-map iframe {
+  height: 220px;
 }
 
+/* 画面幅が820px以下のときは1列表示に切り替える（レスポンシブ対応） */
 @media (max-width: 820px) {
-  .detail-split-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .extra-inputs-grid,
+  .detail-split-grid,
+  .area-selector-grid,
   .extra-inputs-grid--top,
   .extra-inputs-grid--bottom {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 720px) {
-  .area-selector-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 16px 12px 36px;
-  }
-
-  fieldset {
-    padding: 16px 14px 20px;
-    gap: 14px;
-    border-radius: 12px;
-  }
-
-  legend {
-    font-size: 17px;
-  }
-
-  label,
-  .result-found-count {
-    font-size: 14px;
-  }
-
-  #postalcode-input,
-  #address-keyword-input,
-  #search-btn,
-  .action-btn,
-  #addressResult,
-  #postalResult {
-    font-size: 15px;
-  }
-
-  .search-row {
-    margin-top: 8px;
-    gap: 6px;
-  }
-
-  .clear-input-btn {
-    right: 6px;
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-  }
-
-  #postalcode-input,
-  #address-keyword-input {
-    height: 42px;
-    padding: 8px 12px;
-  }
-
-  #search-btn,
-  .action-btn {
-    min-width: 86px;
-    height: 42px;
-    padding: 0 10px;
-  }
-
-  #addressResult,
-  #postalResult {
-    padding: 12px;
-    line-height: 1.75;
-    max-height: none;
-  }
-
-  .result-filter-box {
-    flex-wrap: wrap;
-  }
-
-  a.result-item,
-  a.result-item:link,
-  a.result-item:visited,
-  a.result-item:hover,
-  a.result-item:active {
-    padding: 11px 12px;
-  }
-
-  .result-postal {
-    font-size: 21px;
-    gap: 6px;
-  }
-
-  .result-postal-icon {
-    width: 21px;
-    height: 21px;
-  }
-
-  .result-address {
-    font-size: 17px;
-    line-height: 1.9;
-  }
-
-  .address-part {
-    margin-right: 0.35em;
-  }
-
-  ruby rt {
-    font-size: 10.5px;
-  }
-
-  .page-btn {
-    padding: 5px 9px;
-    font-size: 12.5px;
-  }
-
-  .detail-card--jp,
-  .detail-panel {
-    padding: 14px;
-  }
-
-  .detail-card--jp .result-postal {
-    font-size: 24px;
-  }
-
-  .detail-card--jp .result-address {
-    font-size: 19px;
-  }
-
-  .detail-row+.detail-row {
-    padding-top: 14px;
-  }
-
-  .english-address-text {
-    font-size: 16px;
-  }
-
-  .detail-map iframe {
-    height: 360px;
   }
 }

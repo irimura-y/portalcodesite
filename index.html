@@ -1,140 +1,111 @@
 <!DOCTYPE html>
+<!-- 日本語ページであることを指定する -->
 <html lang="ja">
 
 <head>
+  <!-- 文字化けを防ぐため文字コードをUTF-8にする -->
   <meta charset="UTF-8">
+  <!-- スマホやPCなど画面幅に合わせて表示を調整する -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Postal Code Search Site</title>
+  <!-- ブラウザのタブに表示されるタイトル -->
+  <title>郵便番号から住所を検索 | 郵便番号・住所検索サイト</title>
+  <!-- 見た目を整えるCSSファイルを読み込む -->
   <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <!-- アイコン表示用のCSSを読み込む -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- HTMLが読み込まれたあとでJavaScriptを実行するようdeferをつけて読み込む -->
+  <script src="main.js" defer></script>
 </head>
 
 <body>
-  <div class="page-wrapper">
-    <!-- 既存の機能：郵便番号 → 住所 -->
-    <form id="postalSearchForm">
-      <fieldset>
-        <legend>郵便番号から住所を検索する</legend>
-        <div>
-          <label for="postalcode-input">郵便番号を入力してください</label><br>
-          <div class="search-row">
-            <div class="input-clear-wrap">
-              <input type="text" id="postalcode-input" inputmode="numeric" maxlength="8"
-                placeholder="例：「107-0062」「1070062」">
-              <button type="button" id="clear-postal-btn" class="clear-input-btn" aria-label="郵便番号の入力をクリア" hidden>
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </div>
-            <button type="submit" id="search-btn">
-              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <span>検索</span>
-            </button>
-          </div>
-        </div>
-        <i class="fa-solid fa-circle-down section-arrow" aria-hidden="true"></i>
-        <div>
-          <div class="result-header">
-            <label for="addressResult">住所</label>
-            <span id="resultCountBadge" class="result-found-count" aria-live="polite"></span>
-          </div>
-          <div id="addressResult" aria-live="polite"></div>
-        </div>
-      </fieldset>
-    </form>
+  <!-- ページ上部のヘッダー -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <!-- サイト名（クリックするとトップページへ戻る） -->
+      <a href="index.html" class="site-brand">
+        <span class="site-brand-icon" aria-hidden="true">〒</span>
+        <span class="site-brand-text">郵便番号・住所検索</span>
+      </a>
+      <!-- ページ切り替え用のナビゲーション -->
+      <nav class="site-nav" aria-label="検索モード切り替え">
+        <a href="index.html" class="site-nav-link is-active" aria-current="page">
+          <span class="site-nav-postal-mark" aria-hidden="true">〒</span>
+          <span>郵便番号 → 住所</span>
+        </a>
+        <a href="address-search.html" class="site-nav-link">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>住所 → 郵便番号</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- 住所 → 郵便番号（直接入力 ＋ 地図／文字の2種類のエリア絞り込み） -->
-    <section id="reverseSearchSection" class="reverse-search-section" aria-label="住所から郵便番号を検索">
-      <fieldset>
-        <legend>住所から郵便番号を検索する</legend>
+  <!-- ページのメイン内容 -->
+  <main class="site-main">
+    <div class="page-wrapper page-wrapper--single">
+      <!-- 検索フォーム（JavaScriptからid="postalSearchForm"で取得して送信イベントを扱う） -->
+      <form id="postalSearchForm">
+        <!-- ページの大見出し -->
+        <h1 class="section-heading">
+          <!-- 郵便マーク画像（読み込めない場合は隣の〒マークを表示する） -->
+          <img
+            src="postalsearch_icon_post_red.png"
+            alt=""
+            aria-hidden="true"
+            class="section-heading-post-icon"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          >
+          <span class="section-heading-postal-mark" aria-hidden="true" style="display:none;">〒</span>
+          <span>郵便番号から住所を検索する</span>
+        </h1>
 
-        <p class="result-page-notice" role="note">
-          <span class="result-page-notice-badge">別タブ表示</span>
-          <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-          <span>検索ボタンを押すと、検索結果ページ（別タブ）が開きます。</span>
-        </p>
-
-        <!-- 方法①：住所を直接入力して検索 -->
-        <div class="sub-box">
-          <h2 class="sub-box-title">
-            <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
-            <span>住所を直接入力して検索</span>
-          </h2>
-          <label for="address-keyword-input" class="sub-label">都道府県・市区町村・町名などを入力</label>
-          <div class="search-row">
-            <div class="input-clear-wrap">
-              <input type="text" id="address-keyword-input" placeholder="例：「港区南青山」「千代田区丸の内」">
-              <button type="button" id="clear-address-btn" class="clear-input-btn" aria-label="住所の入力をクリア" hidden>
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </div>
-            <button type="button" id="address-search-btn" class="action-btn">
-              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <span>検索</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 方法②：エリアから絞り込む（地図から選ぶ / 文字から選ぶ） -->
-        <div class="sub-box">
-          <h2 class="sub-box-title">
-            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-            <span>エリアから選択して絞り込む</span>
-          </h2>
-
-          <div class="area-selector-grid">
-            <!-- 2-A. 地図から選ぶ -->
-            <div class="area-panel">
-              <div class="area-panel-header">
-                <span class="area-badge">地図から選ぶ</span>
-                <div class="map-header-actions">
-                  <span id="selectedMapPrefLabel" class="selected-pref-label">地方をクリック</span>
-                  <button type="button" id="backToRegionsBtn" class="map-back-btn" hidden>
-                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-                    <span>地方一覧</span>
-                  </button>
-                </div>
+        <!-- 入力欄と結果表示をまとめる枠 -->
+        <fieldset>
+          <div>
+            <!-- for属性と入力欄のidを合わせてラベルと入力欄を結びつける -->
+            <label for="postalcode-input">郵便番号を入力してください</label>
+            <div class="search-row">
+              <div class="input-clear-wrap">
+                <!-- 郵便番号を入力するテキストボックス（JavaScriptからidで値を取得する） -->
+                <input type="text" id="postalcode-input" inputmode="numeric" maxlength="8"
+                  placeholder="例：「107-0062」「1070062」">
+                <!-- 入力した文字を消すボタン（最初はhiddenで隠しておく） -->
+                <button type="button" id="clear-postal-btn" class="clear-input-btn" aria-label="郵便番号の入力をクリア" hidden>
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
               </div>
-              <div id="japanMapContainer" class="japan-map-container" aria-label="日本地図から地方および都道府県を選択"></div>
-            </div>
-
-            <!-- 2-B. 文字（セレクト）から選ぶ -->
-            <div class="area-panel">
-              <div class="area-panel-header">
-                <span class="area-badge">文字から選ぶ</span>
-              </div>
-
-              <div class="select-group">
-                <label for="prefSelect" class="select-label">1. 都道府県</label>
-                <select id="prefSelect" class="area-select">
-                  <option value="">都道府県を選択してください</option>
-                </select>
-              </div>
-
-              <div class="select-group">
-                <label for="citySelect" class="select-label">2. 市区町村</label>
-                <select id="citySelect" class="area-select" disabled>
-                  <option value="">先に都道府県を選択してください</option>
-                </select>
-              </div>
-
-              <div class="select-group">
-                <label for="townSelect" class="select-label">3. 町域（任意・未選択なら市区町村全体）</label>
-                <select id="townSelect" class="area-select" disabled>
-                  <option value="">すべての町域</option>
-                </select>
-              </div>
-
-              <button type="button" id="area-search-btn" class="action-btn area-search-btn" disabled>
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                <span>このエリアの郵便番号を検索</span>
+              <!-- フォームを送信する検索ボタン -->
+              <button type="submit" id="search-btn">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span>検索</span>
               </button>
             </div>
           </div>
-        </div>
-      </fieldset>
-    </section>
-  </div>
+
+          <!-- 入力から結果への流れを示す下向き矢印アイコン -->
+          <i class="fa-solid fa-circle-down section-arrow" aria-hidden="true"></i>
+
+          <div>
+            <div class="result-header">
+              <label for="addressResult">住所</label>
+              <!-- 検索件数を表示するバッジ（JavaScriptから文字を入れる） -->
+              <span id="resultCountBadge" class="result-found-count" aria-live="polite"></span>
+            </div>
+            <!-- 検索結果の住所カードをJavaScriptから追加するエリア -->
+            <div id="addressResult" aria-live="polite"></div>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </main>
+
+  <!-- ページ下部のフッター -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-note">データ出典：zipcloud / HeartRails Geo API</p>
+      <p class="site-footer-copy">&copy; 2026 Postal Code Search Site</p>
+    </div>
+  </footer>
 </body>
 
 </html>

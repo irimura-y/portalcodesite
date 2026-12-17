@@ -1,35 +1,88 @@
 <!DOCTYPE html>
+<!-- 日本語ページであることを指定する -->
 <html lang="ja">
 
 <head>
+  <!-- 文字化けを防ぐため文字コードをUTF-8にする -->
   <meta charset="UTF-8">
+  <!-- スマホやPCなど画面幅に合わせて表示を調整する -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>郵便番号の検索結果</title>
+  <!-- ブラウザのタブに表示されるタイトル -->
+  <title>郵便番号の検索結果 | 郵便番号・住所検索サイト</title>
+  <!-- 見た目を整えるCSSファイルを読み込む -->
   <link rel="stylesheet" href="style.css">
-  <script src="postal-results.js" defer></script>
+  <!-- アイコン表示用のCSSを読み込む -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 共通の便利関数を読み込む（HTML読み込み後に実行されるようdeferを指定） -->
+  <script src="common.js" defer></script>
+  <!-- 検索結果ページ用のJavaScriptを読み込む -->
+  <script src="postal-results.js" defer></script>
 </head>
 
 <body>
-  <div class="detail-container">
-    <div style="margin-bottom: 14px;">
-      <a href="index.html" class="back-link">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        <span>検索画面に戻る</span>
+  <!-- ページ上部のヘッダー -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <!-- サイト名（クリックするとトップページへ戻る） -->
+      <a href="index.html" class="site-brand">
+        <span class="site-brand-icon" aria-hidden="true">〒</span>
+        <span class="site-brand-text">郵便番号・住所検索</span>
       </a>
+      <!-- 検索モードを切り替えるナビゲーション -->
+      <nav class="site-nav" aria-label="検索モード切り替え">
+        <a href="index.html" class="site-nav-link">
+          <span class="site-nav-postal-mark" aria-hidden="true">〒</span>
+          <span>郵便番号 → 住所</span>
+        </a>
+        <a href="address-search.html" class="site-nav-link">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>住所 → 郵便番号</span>
+        </a>
+      </nav>
     </div>
+  </header>
 
-    <section class="reverse-search-section" aria-label="郵便番号の検索結果">
-      <fieldset>
-        <legend>郵便番号の検索結果</legend>
-        <div class="result-header">
-          <span id="postalSearchCondition" class="sub-label"></span>
-          <span id="postalResultCountBadge" class="result-found-count" aria-live="polite"></span>
-        </div>
-        <div id="postalResult" aria-live="polite"></div>
-      </fieldset>
-    </section>
-  </div>
+  <!-- ページのメイン内容 -->
+  <main class="site-main">
+    <div class="detail-container">
+      <!-- 住所検索ページへ戻るリンク -->
+      <div class="back-link-wrap">
+        <a href="address-search.html" class="back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>住所検索画面に戻る</span>
+        </a>
+      </div>
+
+      <!-- 郵便番号の検索結果を表示するセクション -->
+      <section class="reverse-search-section" aria-label="郵便番号の検索結果">
+        <!-- ページの大見出し -->
+        <h1 class="section-heading">
+          <i class="fa-solid fa-list-ul section-heading-icon" aria-hidden="true"></i>
+          <span>郵便番号の検索結果</span>
+        </h1>
+
+        <!-- 検索条件・件数・結果一覧をまとめる枠 -->
+        <fieldset>
+          <div class="result-header">
+            <!-- どんな条件で検索したかをJavaScriptから表示する要素 -->
+            <span id="postalSearchCondition" class="sub-label"></span>
+            <!-- 検索件数を表示するバッジ（JavaScriptから文字を入れる） -->
+            <span id="postalResultCountBadge" class="result-found-count" aria-live="polite"></span>
+          </div>
+          <!-- 絞り込み欄・件数表示・住所カード・ページボタンをJavaScriptから追加するエリア -->
+          <div id="postalResult" aria-live="polite"></div>
+        </fieldset>
+      </section>
+    </div>
+  </main>
+
+  <!-- ページ下部のフッター -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-note">データ出典：zipcloud / HeartRails Geo API</p>
+      <p class="site-footer-copy">&copy; 2026 Postal Code Search Site</p>
+    </div>
+  </footer>
 </body>
 
 </html>
